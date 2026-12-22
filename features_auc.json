@@ -1,0 +1,12 @@
+[
+  "Age(years)",
+  "Weight (kg)",
+  "Parity (Parous vs Nulliparous)",
+  "Ascites (Yes vs No)",
+  "CA125(U/ml)_filtered_log",
+  "HE4(pmol/L)_filtered_log",
+  "CA153(U/ml)_filtered_log",
+  "CA199(U/ml)_filtered_log",
+  "AFP(ng/ml)_filtered_log",
+  "Maximum diameter of lesion(cm)_filtered_log"
+]
