@@ -694,7 +694,7 @@ def generate_rf_diagnostic_plots(
     sens_targets=(0.90, 0.95),
     pos_label=1,
     neg_label=0,
-    class_names=["Benign", "Malignant"]
+    class_names=["BOM", "NBOT"]
 ):
     """
     Generate and save a suite of RF diagnostic plots:
@@ -1275,7 +1275,7 @@ def generate_rf_diagnostic_plots_external(
         model=model,
         X=X_ext,
         y=y_ext,
-        class_names=["BOM", "OC"],
+        class_names=["BOM", "NBOT"],
         title=f"Confusion Matrix ({dataset_label})",
     )
     fig_cm.savefig(os.path.join(out_dir, "confusion_external.pdf"), format='pdf', bbox_inches="tight")

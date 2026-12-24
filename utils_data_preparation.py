@@ -238,11 +238,11 @@ def summary_mannwhitney_table(df, cols, label_col="label", log_suffix="_filtered
         p_str = "<0.001" if p < 0.001 else f"{p:.3f}"
 
         # 8. Format for reporting
-        varname = f"{display_name} (benign={len(group_0)}, malignant={len(group_1)})"
+        varname = f"{display_name} (BOM={len(group_0)}, NBOT={len(group_1)})"
         summary_records.append({
             "Variable": varname,
-            "Benign": benign_str,
-            "Malignant": malignant_str,
+            "BOM": benign_str,
+            "NBOT": malignant_str,
             "P": p_str
         })
 
@@ -271,16 +271,16 @@ def summary_chi2_table(
     cols : list
         List of discrete variable names to be analyzed.
     label_col : str, default "label"
-        Name of the grouping variable column (e.g., 0 = benign, 1 = malignant).
+        Name of the grouping variable column (e.g., 0 = BOM, 1 = NBOT).
     benign_label : int, default 0
-        Value indicating the benign group.
+        Value indicating the BOM group.
     malignant_label : int, default 1
-        Value indicating the malignant group.
+        Value indicating the NBOT group.
 
     Returns
     -------
     result_df : DataFrame
-        Summary table containing columns: Variable, Benign, Malignant, and P.
+        Summary table containing columns: Variable, BOM, NBOT, and P.
     """
     rows = []
 
@@ -304,9 +304,9 @@ def summary_chi2_table(
 
         # Header row: variable name and sample size per group
         rows.append({
-            "Variable": f"{var} (benign={benign_total}, malignant={malignant_total}) n (%)",
-            "Benign": "",
-            "Malignant": "",
+            "Variable": f"{var} (BOM={benign_total}, NBOT={malignant_total}) n (%)",
+            "BOM": "",
+            "NBOT": "",
             "P": p_str
         })
 
@@ -320,8 +320,8 @@ def summary_chi2_table(
 
             rows.append({
                 "Variable": f"  {level}",
-                "Benign": f"{benign_count} ({benign_prop:.2%})",
-                "Malignant": f"{malignant_count} ({malignant_prop:.2%})",
+                "BOM": f"{benign_count} ({benign_prop:.2%})",
+                "NBOT": f"{malignant_count} ({malignant_prop:.2%})",
                 "P": ""
             })
 
@@ -344,7 +344,7 @@ def plot_stacked_category_by_group(
     raw_groups = df_stack[group_col].unique().tolist()
     if group_name_map is None:
         if group_col == "label" and set(raw_groups) == {0, 1}:
-            group_name_map = {0: "Benign", 1: "Malignant"}
+            group_name_map = {0: "BOM", 1: "NBOT"}
         else:
             group_name_map = {g: str(g) for g in raw_groups}
 
@@ -371,17 +371,16 @@ def plot_stacked_category_by_group(
         .reset_index()
     )
 
-
-        # Category order
+    # Category order
     cat_levels = sorted(prop[cat_col].unique(), key=lambda x: str(x))
 
-    # 3. Assign color palettes by group: Benign -> Blues, Malignant -> Reds, Others -> Greys
+    # 3. Assign color palettes by group: BOM -> Blues, NBOT -> Reds, Others -> Greys
     cmap_dict = {}
     for g in group_order:
         gl = str(g).lower()
-        if "benign" in gl:
+        if "bom" in gl:
             cmap_dict[g] = plt.cm.Blues
-        elif "malignant" in gl:
+        elif "nbot" in gl:
             cmap_dict[g] = plt.cm.Reds
         else:
             cmap_dict[g] = plt.cm.Greys
@@ -601,7 +600,7 @@ def plot_stacked_category_by_group_BOT(
     figsize=(10, 4),
     title=None,
     cat_level_map=None,
-    group_name_map=None,   # e.g., {0: "Benign", 1: "Malignant"}
+    group_name_map=None,   # e.g., {0: "BOM", 1: "NBOT"}
 ):
     # 1) Data preparation
     df_stack = df[[cat_col, group_col]].dropna().copy()
