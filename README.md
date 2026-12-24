@@ -45,20 +45,38 @@ pip install -r requirements.txt
 
 The patient-level datasets used in this study are not publicly available because they contain identifiable patient information and are subject to institutional review board restrictions. 
 
-## 5. Data Availability
+## 5. Terminology Mapping
+
+To keep the code reproducible without altering the original pipeline, some 
+internal identifiers and intermediate outputs retain legacy names. Please use 
+the mapping below when comparing code outputs with the manuscript:
+
+| Code / intermediate output | Manuscript terminology |
+|----------------------------|------------------------|
+| `Benign`                   | BOM (Benign ovarian mass) |
+| `Malignant`                | NBOT (Non-benign ovarian tumor) |
+| `Borderline`               | BOT (Borderline ovarian tumor) |
+| `Eval`                     | Validation |
+| `Train+Eval`               | Train + Validation (if applicable) |
+
+Note: Internal variable names, file names, and intermediate column names are 
+kept unchanged to avoid breaking the analysis pipeline. Final figures in the 
+manuscript have been updated to the terminology above.
+
+## 6. Data Availability
 
 The datasets analysed during this study are not publicly available because they contain identifiable patient information and are subject to institutional review board restrictions, but are available from the corresponding author on reasonable request.
 
-## 6. Model Availability
+## 7. Model Availability
 
 The trained model files are provided in this repository, subject to the availability and size limitations of GitHub.
 
-## 7. Citation
+## 8. Citation
 
 If you use this code or model, please cite the corresponding publication:
 
 [Add the full reference after publication.]
 
-## 8. Contact
+## 9. Contact
 
 For questions about the code or data access, please contact the corresponding author.
